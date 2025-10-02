@@ -9,10 +9,12 @@ import Home from './pages/Home'
 import AllRooms from './pages/AllRooms'
 import RoomDetails from './pages/RoomDetails'
 import MyBookings from './pages/MyBookings'
+import { SearchProvider } from "./context/SearchContext";
 export default function App() {
    const location = useLocation().pathname.includes("owner");
 
   return (
+     <SearchProvider>
     <div>
       {/* short-circuit evaluation  if first condition is true than only value after && executes else not; */}
 
@@ -26,6 +28,7 @@ export default function App() {
     <Footer/>
       
     </div>
+    </SearchProvider>
   );
 
 }
